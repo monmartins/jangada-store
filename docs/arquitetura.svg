@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" width="960" height="680" font-family="sans-serif" role="img" aria-label="Arquitetura da Jangada Store">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="960" height="680" fill="#ffffff"/>
+<rect x="24" y="96" width="928" height="474" rx="12" fill="none" stroke="#94a3b8" stroke-dasharray="6 4"/>
+<text x="40" y="118" font-size="12" text-anchor="start" fill="#475569" font-weight="bold">Docker Compose (rede única)</text>
+<rect x="390" y="20" width="180" height="50" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="480.0" y="42.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Cliente</text>
+<text x="480.0" y="60.0" font-size="11" text-anchor="middle" fill="#334155">curl, Postman</text>
+<path d="M480 70V128" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="490" y="90" font-size="11" text-anchor="start" fill="#0f172a">HTTP em 127.0.0.1:3000</text>
+<rect x="330" y="130" width="300" height="60" rx="8" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+<text x="480.0" y="157.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">gateway</text>
+<text x="480.0" y="175.0" font-size="11" text-anchor="middle" fill="#334155">gateway/server.js (papel do API Gateway)</text>
+<path d="M480 190V220M120 220H856" fill="none" stroke="#475569" stroke-width="1.5"/>
+<text x="490" y="212" font-size="11" text-anchor="start" fill="#0f172a">evento v2.0 (Lambda RIE, porta 8080)</text>
+<path d="M120 220V248" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="40" y="250" width="160" height="110" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="120.0" y="286.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">auth-svc</text>
+<text x="120.0" y="304.0" font-size="11" text-anchor="middle" fill="#334155">users.js</text>
+<text x="120.0" y="320.0" font-size="11" text-anchor="middle" fill="#334155">/auth, /users</text>
+<text x="120.0" y="336.0" font-size="11" text-anchor="middle" fill="#334155">tabela: users</text>
+<path d="M120 360V438" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M304 220V248" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="224" y="250" width="160" height="110" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="304.0" y="286.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">catalog-svc</text>
+<text x="304.0" y="304.0" font-size="11" text-anchor="middle" fill="#334155">catalog.js</text>
+<text x="304.0" y="320.0" font-size="11" text-anchor="middle" fill="#334155">/products</text>
+<text x="304.0" y="336.0" font-size="11" text-anchor="middle" fill="#334155">products, reviews</text>
+<path d="M304 360V438" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M488 220V248" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="408" y="250" width="160" height="110" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="488.0" y="278.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">orders-svc</text>
+<text x="488.0" y="296.0" font-size="11" text-anchor="middle" fill="#334155">orders.js</text>
+<text x="488.0" y="312.0" font-size="11" text-anchor="middle" fill="#334155">/orders</text>
+<text x="488.0" y="328.0" font-size="11" text-anchor="middle" fill="#334155">products, orders,</text>
+<text x="488.0" y="344.0" font-size="11" text-anchor="middle" fill="#334155">coupons</text>
+<path d="M488 360V438" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M672 220V248" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="592" y="250" width="160" height="110" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="672.0" y="286.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">admin-svc</text>
+<text x="672.0" y="304.0" font-size="11" text-anchor="middle" fill="#334155">admin.js</text>
+<text x="672.0" y="320.0" font-size="11" text-anchor="middle" fill="#334155">/admin</text>
+<text x="672.0" y="336.0" font-size="11" text-anchor="middle" fill="#334155">todas as tabelas</text>
+<path d="M672 360V438" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<path d="M856 220V248" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<rect x="776" y="250" width="160" height="110" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+<text x="856.0" y="278.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">integrations-svc</text>
+<text x="856.0" y="296.0" font-size="11" text-anchor="middle" fill="#334155">integrations.js</text>
+<text x="856.0" y="312.0" font-size="11" text-anchor="middle" fill="#334155">/webhooks, /files</text>
+<text x="856.0" y="328.0" font-size="11" text-anchor="middle" fill="#334155">src/templates/</text>
+<text x="856.0" y="344.0" font-size="11" text-anchor="middle" fill="#334155">não usa o banco</text>
+<rect x="40" y="440" width="712" height="90" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="396.0" y="474.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">dynamodb (amazon/dynamodb-local, em memória)</text>
+<text x="396.0" y="492.0" font-size="11" text-anchor="middle" fill="#334155">jangada-users · jangada-products · jangada-orders · jangada-reviews · jangada-coupons</text>
+<text x="396.0" y="508.0" font-size="11" text-anchor="middle" fill="#334155">também publicado em 127.0.0.1:8000</text>
+<path d="M856 360V598" fill="none" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+<text x="846" y="588" font-size="11" text-anchor="end" fill="#0f172a">HTTP (webhooks)</text>
+<rect x="776" y="600" width="160" height="56" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+<text x="856.0" y="625.0" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">Destino externo</text>
+<text x="856.0" y="643.0" font-size="11" text-anchor="middle" fill="#334155">URL do parceiro</text>
+<text x="40" y="662" font-size="11" text-anchor="start" fill="#475569">Cada *-svc é um container com a imagem public.ecr.aws/lambda/nodejs:20.</text>
+</svg>

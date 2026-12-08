@@ -1,0 +1,57 @@
+# Ambiente local. As portas só abrem em 127.0.0.1.
+name: jangada-store
+
+x-lambda: &lambda
+  build: { context: ., dockerfile: Dockerfile }
+  environment: &lambda-env
+    AWS_ACCESS_KEY_ID: AKIAJANGADADEMO12345
+    AWS_SECRET_ACCESS_KEY: jAnGaDa/DeMo+SeCrEt/NaO+UsAr/2026xYz0123456
+    AWS_REGION: us-east-1
+    DYNAMODB_ENDPOINT: http://dynamodb:8000
+    JWT_SECRET: jangada123
+    DEBUG: "true"
+  depends_on: [dynamodb]
+
+services:
+  dynamodb:
+    image: amazon/dynamodb-local:latest
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-inMemory"]
+    ports: ["127.0.0.1:${DYNAMODB_PORT:-8000}:8000"]
+
+  auth-svc:
+    <<: *lambda
+    command: ["src/handlers/users.handler"]
+  catalog-svc:
+    <<: *lambda
+    command: ["src/handlers/catalog.handler"]
+  orders-svc:
+    <<: *lambda
+    command: ["src/handlers/orders.handler"]
+  integrations-svc:
+    <<: *lambda
+    command: ["src/handlers/integrations.handler"]
+  admin-svc:
+    <<: *lambda
+    command: ["src/handlers/admin.handler"]
+
+  gateway:
+    build: { context: ., dockerfile: Dockerfile }
+    entrypoint: ["node", "gateway/server.js"]
+    working_dir: /var/task
+    volumes: ["./gateway:/var/task/gateway:ro", "./src:/var/task/src:ro", "./scripts:/var/task/scripts:ro"]
+    environment:
+      INVOKE_MODE: rie
+      LAMBDA_PORT: "8080"
+      PORT: "3000"
+    ports: ["127.0.0.1:${GATEWAY_PORT:-3000}:3000"]
+    depends_on: [auth-svc, catalog-svc, orders-svc, integrations-svc, admin-svc]
+
+  seed:
+    build: { context: ., dockerfile: Dockerfile }
+    entrypoint: ["node", "scripts/seed.js"]
+    working_dir: /var/task
+    volumes: ["./gateway:/var/task/gateway:ro", "./src:/var/task/src:ro", "./scripts:/var/task/scripts:ro"]
+    environment:
+      <<: *lambda-env
+    depends_on: [dynamodb]
+    profiles: ["tools"]

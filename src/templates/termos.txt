@@ -1,0 +1,4 @@
+JANGADA STORE — TERMOS DE USO
+==============================
+Loja fictícia criada para fins de estudo.
+Este arquivo é servido por GET /files?name=termos.txt

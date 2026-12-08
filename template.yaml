@@ -1,0 +1,121 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Jangada Store, loja serverless de exemplo. Somente para uso local.
+
+Globals:
+  Function:
+    Runtime: nodejs20.x
+    Timeout: 10
+    MemorySize: 256
+    Environment:
+      Variables:
+        JWT_SECRET: jangada123
+        DEBUG: "true"
+        TABLE_USERS: !Ref UsersTable
+        TABLE_PRODUCTS: !Ref ProductsTable
+        TABLE_ORDERS: !Ref OrdersTable
+        TABLE_REVIEWS: !Ref ReviewsTable
+        TABLE_COUPONS: !Ref CouponsTable
+
+Resources:
+  Api:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      CorsConfiguration:
+        AllowOrigins: ["*"]
+        AllowHeaders: ["*"]
+        AllowMethods: ["*"]
+        AllowCredentials: true
+
+  AuthFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/users.handler
+      Policies:
+        - Version: '2012-10-17'
+          Statement:
+            - Effect: Allow
+              Action: "dynamodb:*"
+              Resource: "*"
+      Events:
+        Register: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/auth/register" } }
+        Login:    { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/auth/login" } }
+        Forgot:   { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/auth/forgot" } }
+        Reset:    { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/auth/reset" } }
+        Me:       { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/users/me" } }
+        UpdateMe: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: PUT,  Path: "/users/me" } }
+        ListUsers: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/users" } }
+
+  CatalogFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/catalog.handler
+      Policies: [ { Version: '2012-10-17', Statement: [ { Effect: Allow, Action: "dynamodb:*", Resource: "*" } ] } ]
+      Events:
+        Search:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/products" } }
+        Get:     { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/products/{id}" } }
+        Page:    { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/products/{id}/page" } }
+        Review:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/products/{id}/reviews" } }
+
+  OrdersFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/orders.handler
+      Policies: [ { Version: '2012-10-17', Statement: [ { Effect: Allow, Action: "dynamodb:*", Resource: "*" } ] } ]
+      Events:
+        Create:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/orders" } }
+        List:    { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/orders" } }
+        Get:     { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/orders/{id}" } }
+        Receipt: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/orders/{id}/receipt" } }
+
+  IntegrationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/integrations.handler
+      Events:
+        Webhook: { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/webhooks/test" } }
+        Files:   { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/files" } }
+
+  AdminFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: src/
+      Handler: handlers/admin.handler
+      Policies: [ { Version: '2012-10-17', Statement: [ { Effect: Allow, Action: "dynamodb:*", Resource: "*" } ] } ]
+      Events:
+        Users:   { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/admin/users" } }
+        Export:  { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: POST, Path: "/admin/export" } }
+        Debug:   { Type: HttpApi, Properties: { ApiId: !Ref Api, Method: GET,  Path: "/admin/debug" } }
+
+  UsersTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties: { TableName: jangada-users, PrimaryKey: { Name: email, Type: String } }
+  ProductsTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties: { TableName: jangada-products, PrimaryKey: { Name: id, Type: String } }
+  OrdersTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties: { TableName: jangada-orders, PrimaryKey: { Name: id, Type: String } }
+  ReviewsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: jangada-reviews
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: productId, AttributeType: S }
+        - { AttributeName: id, AttributeType: S }
+      KeySchema:
+        - { AttributeName: productId, KeyType: HASH }
+        - { AttributeName: id, KeyType: RANGE }
+  CouponsTable:
+    Type: AWS::Serverless::SimpleTable
+    Properties: { TableName: jangada-coupons, PrimaryKey: { Name: code, Type: String } }
+
+Outputs:
+  ApiUrl:
+    Description: Base URL da API (sam local start-api usa http://127.0.0.1:3000)
+    Value: !Sub "https://${Api}.execute-api.${AWS::Region}.amazonaws.com"
